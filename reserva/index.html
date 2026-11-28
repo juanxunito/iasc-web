@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Reservar una cita</title>
+<style>
+  :root { --lav: #6D55C9; --lav-claro: #EEE9FD; --lav-borde: #cfc7ee; --tinta: #26223a; --gris: #6b6680; --fondo: #faf8ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { color: var(--lav); font-size: 24px; margin: 10px 0 6px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; text-transform: capitalize; }
+  button, input { font: inherit; }
+  button { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--lav-borde); background: #fff; cursor: pointer; }
+  button.pri { background: var(--lav); color: #fff; border-color: var(--lav); font-weight: 600; }
+  button.pri[disabled] { opacity: .6; cursor: default; }
+  button.hueco { margin: 4px 6px 4px 0; }
+  .huecos { display: flex; flex-wrap: wrap; }
+  label { display: block; margin: 12px 0; }
+  label > span { display: block; font-weight: 600; font-size: 14px; color: var(--gris); margin-bottom: 4px; }
+  input { min-height: 44px; padding: 8px 12px; border: 1px solid var(--lav-borde); border-radius: 10px; width: 100%; }
+</style>
+</head>
+<body>
+<main id="reserva" aria-live="polite"><h1>Reservar una cita</h1><p>Cargando…</p></main>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="reserva-iasc.js"></script>
+</body>
+</html>

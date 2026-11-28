@@ -118,11 +118,11 @@ code { font-family: var(--font-mono); }
 .rvgrid button { margin:0; text-align:left; font: 400 13px/17px var(--font-mono); padding: 8px 10px; }
 .rvgrupo { font: 500 12px/16px var(--font-mono); text-transform: uppercase; letter-spacing:.04em; color: var(--ink-muted); margin: 18px 0 4px; }
 </style>
-<script src="almacen-cifrado.js?v=mwwl1syk"></script>
-<script src="vendor/supabase.js?v=mwwl1syk"></script>
-<script src="config.js?v=mwwl1syk"></script>
-<script src="destino-supabase.js?v=mwwl1syk"></script>
-<script src="enlace-iasc.js?v=mwwl1syk"></script>
+<script src="almacen-cifrado.js?v=mx0wrwga"></script>
+<script src="vendor/supabase.js?v=mx0wrwga"></script>
+<script src="config.js?v=mx0wrwga"></script>
+<script src="destino-supabase.js?v=mx0wrwga"></script>
+<script src="enlace-iasc.js?v=mx0wrwga"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -694,6 +694,1271 @@ code { font-family: var(--font-mono); }
    },
    "preguntas_extra": [],
    "pie": "Desarrollado por los doctores Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke y colaboradores, con una beca otorgada por Pfizer Inc. No se necesita autorización para su reproducción, traducción, muestra o distribución."
+  },
+  {
+   "id": "core-10",
+   "version": "es-coresystemtrust",
+   "nombre": "CORE-10",
+   "fuente": {
+    "cita": "CORE System Trust. Versión española adaptada.",
+    "url": "https://www.coresystemtrust.org.uk/copyright.pdf",
+    "licencia": "libre sin modificar",
+    "uso_comercial": true
+   },
+   "marco_temporal": "Últimos 7 días",
+   "titulo": "CORE-10",
+   "instrucciones": "A continuación encontrará 10 frases. Piense con qué frecuencia se ha sentido así durante los últimos siete días.",
+   "encabezado_items": "Durante los últimos siete días...",
+   "escala": {
+    "min": 0,
+    "max": 4
+   },
+   "opciones": [
+    {
+     "valor": 0,
+     "etiqueta": "Nunca"
+    },
+    {
+     "valor": 1,
+     "etiqueta": "Muy pocas veces"
+    },
+    {
+     "valor": 2,
+     "etiqueta": "Algunas veces"
+    },
+    {
+     "valor": 3,
+     "etiqueta": "Muchas veces"
+    },
+    {
+     "valor": 4,
+     "etiqueta": "Siempre o casi siempre"
+    }
+   ],
+   "items": [
+    {
+     "n": 1,
+     "texto": "Me he sentido tensa, ansiosa o nerviosa",
+     "nota": "Ansiedad y tensión de la última semana."
+    },
+    {
+     "n": 2,
+     "texto": "He sentido que tenía a alguien en quien apoyarme cuando lo he necesitado",
+     "inverso": true,
+     "nota": "Apoyo social percibido."
+    },
+    {
+     "n": 3,
+     "texto": "Me he sentido capaz de afrontar las cosas cuando han ido mal",
+     "inverso": true,
+     "nota": "Sensación de afrontamiento."
+    },
+    {
+     "n": 4,
+     "texto": "Me ha costado mucho hablar con la gente",
+     "nota": "Funcionamiento social: bloquearse o evitar hablar."
+    },
+    {
+     "n": 5,
+     "texto": "He sentido pánico o terror",
+     "nota": "Picos agudos de miedo."
+    },
+    {
+     "n": 6,
+     "texto": "He hecho planes para acabar con mi vida",
+     "riesgo": true,
+     "nota": "Planes concretos, no solo ideas."
+    },
+    {
+     "n": 7,
+     "texto": "He tenido dificultad para conciliar el sueño o permanecer dormida",
+     "ayuda_app": "Si tiene una causa física o externa (dolor, turnos, bebé), indícalo.",
+     "nota": "Sueño: dormirse o mantenerlo; también relevante si duerme mucho."
+    },
+    {
+     "n": 8,
+     "texto": "Me he sentido desesperada o sin esperanza",
+     "nota": "Desesperanza: vistas de un futuro cerrado a novedades."
+    },
+    {
+     "n": 9,
+     "texto": "Me he sentido infeliz",
+     "nota": "Ánimo bajo global."
+    },
+    {
+     "n": 10,
+     "texto": "Me han angustiado imágenes o recuerdos no deseados",
+     "nota": "Intrusiones: posible eco de algo traumático."
+    }
+   ],
+   "subescalas": [
+    {
+     "id": "total",
+     "nombre": "Total",
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "puntuacion": {
+    "metodo": "suma",
+    "faltantes": {
+     "max_por_subescala": 1,
+     "prorrateo": true,
+     "redondeo": "entero",
+     "fuente": "[HIPÓTESIS] Práctica habitual de medidas breves de cribado: hasta 1 ítem sin responder se prorratea; con 2 o más, no se calcula. El manual original no fija una regla propia."
+    },
+    "pomp": false
+   },
+   "derivadas": [],
+   "rangos": [
+    {
+     "subescala": "total",
+     "min": 0,
+     "max": 10,
+     "etiqueta": "Bajo malestar"
+    },
+    {
+     "subescala": "total",
+     "min": 11,
+     "max": 14,
+     "etiqueta": "Leve"
+    },
+    {
+     "subescala": "total",
+     "min": 15,
+     "max": 19,
+     "etiqueta": "Moderado"
+    },
+    {
+     "subescala": "total",
+     "min": 20,
+     "max": 24,
+     "etiqueta": "Moderado-grave"
+    },
+    {
+     "subescala": "total",
+     "min": 25,
+     "max": 40,
+     "etiqueta": "Grave"
+    }
+   ],
+   "rangos_fuente": "[HIPÓTESIS] Bandas de la escala completa CORE-OM (34 ítems, 0–4 por ítem) trasladadas de forma orientativa a CORE-10; la versión de 10 ítems no publica bandas propias en la ficha consultada. Tratar como orientación, no como corte validado para CORE-10.",
+   "cortes": [
+    {
+     "id": "clinico",
+     "subescala": "total",
+     "mayor_o_igual": 11,
+     "fuente": "[HIPÓTESIS] Umbral de referencia habitual para CORE-10 (puntuación clínica media ≈ 11–12 en población clínica adulta); confirmar con la ficha técnica si se usa para decidir derivación."
+    }
+   ],
+   "riesgo": {
+    "items": [
+     6
+    ],
+    "umbral_mayor_que": 0
+   },
+   "preguntas_extra": [],
+   "pie": "CORE-10, © CORE System Trust. Uso libre sin modificar el contenido.",
+   "nota_motor": "Forma femenina oficial en los ítems 2, 3, 6, 9 (\"decaída\", etc. no aplica aquí; respetar el género de la forma oficial si se usa la masculina en el futuro)."
+  },
+  {
+   "id": "asrs-v1.1",
+   "version": "es-nyu-kessler",
+   "nombre": "ASRS-v1.1",
+   "fuente": {
+    "cita": "© 2023 New York University y Ronald C. Kessler, traducción Corporate Translations.",
+    "url": "https://add.org/wp-content/uploads/2015/03/adhd-questionnaire-ASRS111.pdf",
+    "licencia": "gratuita citando la fuente; licencia NYU para producto de pago",
+    "uso_comercial": false
+   },
+   "marco_temporal": "Últimos 6 meses",
+   "titulo": "Escala de autoevaluación del TDAH en adultos (ASRS-v1.1)",
+   "instrucciones": "Evalúese a sí mismo en cada criterio según cómo se ha sentido y comportado durante los últimos 6 meses. En esta app, elige la opción en pantalla.",
+   "encabezado_items": null,
+   "escala": {
+    "min": 0,
+    "max": 4
+   },
+   "opciones": [
+    {
+     "valor": 0,
+     "etiqueta": "Nunca"
+    },
+    {
+     "valor": 1,
+     "etiqueta": "Casi nunca"
+    },
+    {
+     "valor": 2,
+     "etiqueta": "A veces"
+    },
+    {
+     "valor": 3,
+     "etiqueta": "A menudo"
+    },
+    {
+     "valor": 4,
+     "etiqueta": "Con mucha frecuencia"
+    }
+   ],
+   "items": [
+    {
+     "n": 1,
+     "texto": "¿Con qué frecuencia le cuesta concluir los detalles finales de un proyecto una vez que ya ha terminado las partes que constituyen un reto?",
+     "nota": "Parte A. Inatención: dejar sin cerrar la parte aburrida del final."
+    },
+    {
+     "n": 2,
+     "texto": "¿Con qué frecuencia le cuesta poner las cosas en orden cuando tiene que realizar una tarea que exige organización?",
+     "nota": "Parte A. Organizar y planificar (función ejecutiva)."
+    },
+    {
+     "n": 3,
+     "texto": "¿Con qué frecuencia tiene problemas para recordar citas u obligaciones?",
+     "nota": "Parte A. Memoria de lo pendiente: olvidar citas."
+    },
+    {
+     "n": 4,
+     "texto": "Cuando tiene que realizar una tarea que exige pensar mucho, ¿con qué frecuencia evita o aplaza su comienzo?",
+     "nota": "Parte A. Aplazar lo que exige esfuerzo mental sostenido."
+    },
+    {
+     "n": 5,
+     "texto": "¿Con qué frecuencia juguetea con o retuerce las manos o los pies cuando tiene que estar sentado por mucho tiempo?",
+     "nota": "Parte A. Inquietud motora fina en reposo."
+    },
+    {
+     "n": 6,
+     "texto": "¿Con qué frecuencia se siente excesivamente activo y empujado a hacer cosas, como si lo impulsara un motor?",
+     "nota": "Parte A. Hiperactividad interna: la sensación de motor."
+    },
+    {
+     "n": 7,
+     "texto": "¿Con qué frecuencia comete errores por descuido cuando tiene que trabajar en un proyecto aburrido o difícil?",
+     "nota": "Parte B. Errores por descuido en tareas pesadas."
+    },
+    {
+     "n": 8,
+     "texto": "¿Con qué frecuencia le cuesta mantener la atención cuando está realizando un trabajo aburrido o repetitivo?",
+     "nota": "Parte B. Atención sostenida en lo repetitivo."
+    },
+    {
+     "n": 9,
+     "texto": "¿Con qué frecuencia le cuesta concentrarse en lo que otras personas le están diciendo, incluso cuando le hablan directamente?",
+     "nota": "Parte B. Desconectar en conversaciones."
+    },
+    {
+     "n": 10,
+     "texto": "¿Con qué frecuencia extravía o le cuesta encontrar cosas en la casa o el trabajo?",
+     "nota": "Parte B. Perder objetos."
+    },
+    {
+     "n": 11,
+     "texto": "¿Con qué frecuencia se distrae con actividades o ruidos que se producen alrededor suyo?",
+     "nota": "Parte B. Distraerse con estímulos externos."
+    },
+    {
+     "n": 12,
+     "texto": "¿Con qué frecuencia se levanta de su asiento en reuniones u otras situaciones en las que se espera que se mantenga sentado?",
+     "nota": "Parte B. Hiperactividad motora cuando toca estar quieto."
+    },
+    {
+     "n": 13,
+     "texto": "¿Con qué frecuencia se siente inquieto o agitado?",
+     "ayuda_app": "Si crees que es más por nervios o preocupación que una inquietud de siempre, cuéntalo.",
+     "nota": "Parte B. Inquietud subjetiva; se solapa con GAD-7 ítem 5."
+    },
+    {
+     "n": 14,
+     "texto": "¿Con qué frecuencia le cuesta relajarse cuando tiene tiempo para usted?",
+     "ayuda_app": "Si crees que es más por nervios o preocupación que una inquietud de siempre, cuéntalo.",
+     "nota": "Parte B. No desconectar en tiempo libre; se solapa con GAD-7 ítem 4."
+    },
+    {
+     "n": 15,
+     "texto": "¿Con qué frecuencia se da cuenta de que está hablando demasiado en situaciones sociales?",
+     "nota": "Parte B. Hablar de más."
+    },
+    {
+     "n": 16,
+     "texto": "Cuando está teniendo una conversación, ¿con qué frecuencia se da cuenta de que termina las oraciones de las personas con quienes está hablando antes de que las puedan terminar ellas mismas?",
+     "nota": "Parte B. Impulsividad verbal: adelantarse."
+    },
+    {
+     "n": 17,
+     "texto": "¿Con qué frecuencia le cuesta esperar su turno en situaciones en las que hay que esperar el turno?",
+     "nota": "Parte B. Impaciencia con los turnos."
+    },
+    {
+     "n": 18,
+     "texto": "¿Con qué frecuencia interrumpe a otras personas cuando están ocupadas?",
+     "nota": "Parte B. Interrumpir: impulsividad social."
+    }
+   ],
+   "subescalas": [
+    {
+     "id": "A",
+     "nombre": "Parte A (cribado)",
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "B",
+     "nombre": "Parte B",
+     "items": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "total",
+     "nombre": "Total",
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ],
+   "puntuacion": {
+    "metodo": "suma",
+    "faltantes": {
+     "max_por_subescala": 1,
+     "prorrateo": false,
+     "fuente": "[DECISIÓN conservadora del proyecto] Con 1 o más ítems sin responder en una subescala, no se calcula esa subescala."
+    },
+    "pomp": false
+   },
+   "derivadas": [],
+   "rangos": [],
+   "umbral_marcado": {"1":2,"2":2,"3":2,"4":3,"5":3,"6":3,"7":3,"8":3,"9":2,"10":3,"11":3,"12":2,"13":3,"14":3,"15":3,"16":2,"17":3,"18":2},
+   "cortes": [{"id":"cribado_parte_a","subescala":"A","mayor_o_igual":4,"umbral_por_item":{"1":2,"2":2,"3":2,"4":3,"5":3,"6":3},"fuente":"Cribado oficial del ASRS-v1.1 (Kessler et al., 2005): cuentan «A veces» o más en los ítems 1–3 y «A menudo» o más en los 4–6; con 4 o más marcas en la Parte A los síntomas son muy compatibles con TDAH adulto y procede evaluar. No es un diagnóstico."}],
+   "riesgo": {
+    "items": [],
+    "umbral_mayor_que": 0
+   },
+   "preguntas_extra": [],
+   "pie": "Escala de autoevaluación del TDAH en adultos (ASRS-v1.1), Organización Mundial de la Salud / Kessler et al. © 2023 New York University y Ronald C. Kessler, traducción Corporate Translations."
+  },
+  {
+   "id": "7up7down",
+   "version": "es-trabajo-piloto",
+   "nombre": "7 Up 7 Down",
+   "fuente": {
+    "cita": "Youngstrom, Murray, Johnson y Findling (2013); traducción de trabajo de este piloto, no oficial ni validada.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3970320",
+    "licencia": "uso de investigación citando la fuente; traducción propia sin validar",
+    "uso_comercial": false
+   },
+   "marco_temporal": "A lo largo de la vida",
+   "titulo": "7 Up 7 Down",
+   "instrucciones": "Preguntas sobre comportamientos que se dan en la población general. Usando la escala de abajo, seleccione el número que mejor describa con qué frecuencia le ocurren.",
+   "encabezado_items": null,
+   "escala": {
+    "min": 0,
+    "max": 3
+   },
+   "opciones": [
+    {
+     "valor": 0,
+     "etiqueta": "Nunca o casi nunca"
+    },
+    {
+     "valor": 1,
+     "etiqueta": "A veces"
+    },
+    {
+     "valor": 2,
+     "etiqueta": "A menudo"
+    },
+    {
+     "valor": 3,
+     "etiqueta": "Muy a menudo o casi constantemente"
+    }
+   ],
+   "items": [
+    {
+     "n": 1,
+     "texto": "¿Ha tenido periodos de felicidad extrema y energía intensa, de varios días o más, en los que además se sentía mucho más ansioso/a o tenso/a de lo habitual?",
+     "ayuda_app": "Si tuviste euforia sin nervios, o nervios sin euforia, cuéntalo en el comentario.",
+     "nota": "7up. Euforia con ansiedad (estado mixto)."
+    },
+    {
+     "n": 2,
+     "texto": "¿Ha habido momentos de varios días o más en los que estaba tan triste que resultaba bastante doloroso o sentía que no podía soportarlo?",
+     "nota": "7down. Tristeza intensa, insoportable."
+    },
+    {
+     "n": 3,
+     "texto": "¿Ha habido momentos de varios días o más en los que sentía que necesitaba mucha emoción, y de hecho hizo muchas cosas nuevas o diferentes?",
+     "nota": "7up. Búsqueda de sensaciones y novedad."
+    },
+    {
+     "n": 4,
+     "texto": "¿Ha tenido periodos de felicidad extrema y energía intensa en los que, durante varios días o más, tardaba más de una hora en dormirse por la noche?",
+     "ayuda_app": "Si dormías poco por otra causa (trabajo, estudios, bebé), indícalo.",
+     "nota": "7up. Menos sueño en fase alta."
+    },
+    {
+     "n": 5,
+     "texto": "¿Ha habido periodos largos en su vida en los que se sentía triste, deprimido/a o irritable la mayor parte del tiempo?",
+     "nota": "7down. Tristeza o irritabilidad prolongada."
+    },
+    {
+     "n": 6,
+     "texto": "¿Ha tenido periodos de felicidad extrema y mucha energía, de varios días o más, en los que lo que veía, oía, olía, saboreaba o tocaba le parecía vívido o intenso?",
+     "nota": "7up. Sentidos amplificados en fase alta."
+    },
+    {
+     "n": 7,
+     "texto": "¿Ha habido periodos de varios días o más en los que su pensamiento era tan claro y rápido que era mucho mejor que el de la mayoría de la gente?",
+     "nota": "7up. Pensamiento acelerado vivido como superior."
+    },
+    {
+     "n": 8,
+     "texto": "¿Ha habido momentos de un par de días o más en los que sentía que era una persona muy importante o que sus capacidades o talentos eran mejores que los de la mayoría de la gente?",
+     "nota": "7up. Grandiosidad."
+    },
+    {
+     "n": 9,
+     "texto": "¿Ha habido momentos en los que se ha odiado a sí mismo/a o ha sentido que era estúpido/a, feo/a, imposible de querer o inútil?",
+     "nota": "7down. Autodesprecio."
+    },
+    {
+     "n": 10,
+     "texto": "¿Ha habido momentos de varios días o más en los que se ha machacado de verdad a sí mismo/a y se ha sentido sin ningún valor?",
+     "nota": "7down. Sentirse sin valor."
+    },
+    {
+     "n": 11,
+     "texto": "¿Ha tenido periodos en los que parecía que el futuro no tenía esperanza y que las cosas no podían mejorar?",
+     "nota": "7down. Desesperanza."
+    },
+    {
+     "n": 12,
+     "texto": "¿Ha habido periodos de varios días o más en los que estaba tan hundido/a que pensaba que quizá nunca saldría de ello?",
+     "nota": "7down. Sensación de no salir nunca del pozo."
+    },
+    {
+     "n": 13,
+     "texto": "¿Ha tenido momentos en los que sus pensamientos e ideas llegaban tan deprisa que no podía expresarlos todos, o tan rápido que otras personas se quejaban de que no podían seguir sus ideas?",
+     "ayuda_app": "Si te pasa casi siempre, no solo en ciertas épocas, cuéntalo.",
+     "nota": "7up. Fuga de ideas, notada también por otros."
+    },
+    {
+     "n": 14,
+     "texto": "¿Ha habido momentos en los que ha sentido que estaría mejor muerto/a?",
+     "riesgo": true,
+     "nota": "7down. Ideas de muerte."
+    }
+   ],
+   "subescalas": [
+    {
+     "id": "up",
+     "nombre": "7 Up (ánimo/energía alta)",
+     "items": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8,
+      13
+     ]
+    },
+    {
+     "id": "down",
+     "nombre": "7 Down (ánimo bajo)",
+     "items": [
+      2,
+      5,
+      9,
+      10,
+      11,
+      12,
+      14
+     ]
+    }
+   ],
+   "puntuacion": {
+    "metodo": "suma",
+    "faltantes": {
+     "max_por_subescala": 1,
+     "prorrateo": true,
+     "redondeo": "entero",
+     "fuente": "[HIPÓTESIS] Sin regla publicada para la versión corta; se aplica la práctica habitual (1 faltante se prorratea, 2 o más no se calcula)."
+    },
+    "pomp": false
+   },
+   "derivadas": [],
+   "rangos": [],
+   "cortes": [
+    {
+     "id": "up_alto",
+     "subescala": "up",
+     "mayor_o_igual": 11,
+     "fuente": "[HIPÓTESIS] Umbral orientativo (percentil alto en población general); no es un punto de corte clínico publicado para esta subescala corta."
+    },
+    {
+     "id": "down_alto",
+     "subescala": "down",
+     "mayor_o_igual": 11,
+     "fuente": "[HIPÓTESIS] Umbral orientativo, misma salvedad que 7 Up."
+    }
+   ],
+   "riesgo": {
+    "items": [
+     14
+    ],
+    "umbral_mayor_que": 0
+   },
+   "preguntas_extra": [],
+   "pie": "7 Up 7 Down: Youngstrom, Murray, Johnson y Findling (2013). Traducción de trabajo de este piloto, no oficial ni validada. ⬆️ suma a 7 Up, ⬇️ suma a 7 Down."
+  },
+  {
+   "id": "hcl-32",
+   "version": "es-cibersam-1.1",
+   "nombre": "HCL-32",
+   "fuente": {
+    "cita": "HCL-32 © Universidad de Zúrich (J. Angst), versión española 1.1 (08-03-2006).",
+    "url": "https://biadmin.cibersam.es/Intranet/Ficheros/GetFichero.aspx?FileName=HCL-32_test.pdf",
+    "licencia": "sin coste; uso comercial por confirmar",
+    "uso_comercial": false
+   },
+   "marco_temporal": "Un período de ánimo elevado, en la vida",
+   "titulo": "HCL-32: cuestionario de hipomanía",
+   "instrucciones": "Piense en alguna época en la que estuvo mucho más activo/a, animado/a o acelerado/a de lo normal. Para cada frase, marque si le ha pasado en esa época (Sí) o no (No). Si nunca ha tenido una época así, puede indicarlo en las preguntas iniciales y marcar todo que No.",
+   "encabezado_items": "En ese estado de ánimo elevado...",
+   "escala": {
+    "min": 0,
+    "max": 1
+   },
+   "opciones": [
+    {
+     "valor": 0,
+     "etiqueta": "No"
+    },
+    {
+     "valor": 1,
+     "etiqueta": "Sí"
+    }
+   ],
+   "items": [
+    {
+     "n": 1,
+     "texto": "Necesito dormir menos",
+     "nota": "Menos sueño sin cansancio."
+    },
+    {
+     "n": 2,
+     "texto": "Me siento con más energía y más activo/a",
+     "nota": "Energía y actividad: núcleo."
+    },
+    {
+     "n": 3,
+     "texto": "Me siento más seguro/a de mí mismo/a",
+     "nota": "Autoconfianza elevada."
+    },
+    {
+     "n": 4,
+     "texto": "Disfruto más de mi trabajo",
+     "nota": "Más disfrute en el trabajo."
+    },
+    {
+     "n": 5,
+     "texto": "Soy más sociable (hago más llamadas telefónicas, salgo más)",
+     "nota": "Sociabilidad aumentada."
+    },
+    {
+     "n": 6,
+     "texto": "Quiero viajar y viajo más",
+     "nota": "Ganas de moverse."
+    },
+    {
+     "n": 7,
+     "texto": "Suelo conducir más rápido o de forma más arriesgada",
+     "nota": "Riesgo al volante."
+    },
+    {
+     "n": 8,
+     "texto": "Gasto más/demasiado dinero",
+     "nota": "Gasto impulsivo: señal clásica."
+    },
+    {
+     "n": 9,
+     "texto": "Me arriesgo más en mi vida diaria (en mi trabajo y/u otras actividades)",
+     "nota": "Riesgo en el día a día."
+    },
+    {
+     "n": 10,
+     "texto": "Físicamente estoy más activo/a (deporte, etc.)",
+     "nota": "Más actividad física."
+    },
+    {
+     "n": 11,
+     "texto": "Planeo más actividades o proyectos",
+     "nota": "Más planes."
+    },
+    {
+     "n": 12,
+     "texto": "Tengo más ideas, soy más creativo/a",
+     "nota": "Creatividad."
+    },
+    {
+     "n": 13,
+     "texto": "Soy menos tímido/a o inhibido/a",
+     "nota": "Desinhibición."
+    },
+    {
+     "n": 14,
+     "texto": "Llevo ropa / maquillaje más llamativo y extravagante",
+     "nota": "Aspecto llamativo."
+    },
+    {
+     "n": 15,
+     "texto": "Quiero quedar y, de hecho, quedo con más gente",
+     "nota": "Buscar contacto social."
+    },
+    {
+     "n": 16,
+     "texto": "Estoy más interesado/a en el sexo y/o tengo un mayor deseo sexual",
+     "nota": "Más deseo sexual."
+    },
+    {
+     "n": 17,
+     "texto": "Flirteo más y/o soy más activo/a sexualmente",
+     "nota": "Más conducta sexual."
+    },
+    {
+     "n": 18,
+     "texto": "Hablo más",
+     "nota": "Hablar de más."
+    },
+    {
+     "n": 19,
+     "texto": "Pienso más deprisa",
+     "nota": "Pensamiento rápido."
+    },
+    {
+     "n": 20,
+     "texto": "Bromeo más o hago más juegos de palabras cuando hablo",
+     "nota": "Humor y juegos de palabras."
+    },
+    {
+     "n": 21,
+     "texto": "Me distraigo más fácilmente",
+     "ayuda_app": "Si te distraes así siempre, no solo en esa época, cuéntalo.",
+     "nota": "Distracción; se solapa con TDAH."
+    },
+    {
+     "n": 22,
+     "texto": "Me embarco en muchas cosas nuevas",
+     "nota": "Empezar muchas cosas a la vez."
+    },
+    {
+     "n": 23,
+     "texto": "Mis pensamientos saltan de un tema a otro",
+     "nota": "Fuga de ideas."
+    },
+    {
+     "n": 24,
+     "texto": "Hago las cosas más rápidamente y/o más fácilmente",
+     "nota": "Eficacia percibida."
+    },
+    {
+     "n": 25,
+     "texto": "Estoy más impaciente y/o me irrito más fácilmente",
+     "nota": "Irritabilidad: la cara menos amable de la fase alta."
+    },
+    {
+     "n": 26,
+     "texto": "Puedo ser agotador/a o irritante para los demás",
+     "nota": "Cómo lo viven los demás."
+    },
+    {
+     "n": 27,
+     "texto": "Me meto en más broncas",
+     "nota": "Conflictos."
+    },
+    {
+     "n": 28,
+     "texto": "Mi estado de ánimo es más elevado, más optimista",
+     "nota": "Ánimo elevado: núcleo."
+    },
+    {
+     "n": 29,
+     "texto": "Tomo más café",
+     "ayuda_app": "Del 29 al 32: si ya lo tomas a diario, indica si en esa época aumentó de verdad.",
+     "nota": "Café. Se infla en quien ya toma mucho."
+    },
+    {
+     "n": 30,
+     "texto": "Fumo más cigarrillos",
+     "nota": "Tabaco. Se infla en fumadores."
+    },
+    {
+     "n": 31,
+     "texto": "Bebo más alcohol",
+     "nota": "Alcohol. Se infla en bebedores habituales."
+    },
+    {
+     "n": 32,
+     "texto": "Tomo más fármacos (tranquilizantes, ansiolíticos, estimulantes...)",
+     "nota": "Fármacos. Se infla con medicación habitual."
+    }
+   ],
+   "subescalas": [
+    {
+     "id": "total",
+     "nombre": "Total",
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+     ]
+    }
+   ],
+   "puntuacion": {
+    "metodo": "suma",
+    "faltantes": {
+     "max_por_subescala": 3,
+     "prorrateo": false,
+     "fuente": "[DECISIÓN conservadora del proyecto] Con 3 o más de 32 ítems sin responder, no se calcula el total; con menos, se cuentan los respondidos como «No» solo a efectos de poder calcular (el manual original no fija regla de faltantes)."
+    },
+    "pomp": false
+   },
+   "derivadas": [],
+   "rangos": [
+    {
+     "subescala": "total",
+     "min": 0,
+     "max": 13,
+     "etiqueta": "Por debajo del corte"
+    },
+    {
+     "subescala": "total",
+     "min": 14,
+     "max": 32,
+     "etiqueta": "Por encima del corte"
+    }
+   ],
+   "rangos_fuente": "Punto de corte ≥ 14 (Angst et al., 2005, validación original; Vieta et al. y otras validaciones hispanohablantes usan el mismo corte habitualmente).",
+   "cortes": [
+    {
+     "id": "cribado",
+     "subescala": "total",
+     "mayor_o_igual": 14,
+     "fuente": "Angst et al. (2005): ≥ 14 sugiere hipomanía/espectro bipolar (S ≈ 80 %, E ≈ 51 % en el estudio original; variable según la muestra)."
+    }
+   ],
+   "riesgo": {
+    "items": [],
+    "umbral_mayor_que": 0
+   },
+   "preguntas_extra": [
+    {
+     "id": "hoy",
+     "puntua": false,
+     "texto": "En primer lugar, indique cómo se encuentra hoy en comparación con su estado habitual.",
+     "opciones": [
+      {
+       "valor": 0,
+       "etiqueta": "Mucho peor que de costumbre"
+      },
+      {
+       "valor": 1,
+       "etiqueta": "Peor que de costumbre"
+      },
+      {
+       "valor": 2,
+       "etiqueta": "Un poco peor que de costumbre"
+      },
+      {
+       "valor": 3,
+       "etiqueta": "Ni mejor ni peor que de costumbre"
+      },
+      {
+       "valor": 4,
+       "etiqueta": "Un poco mejor que de costumbre"
+      },
+      {
+       "valor": 5,
+       "etiqueta": "Mejor que de costumbre"
+      },
+      {
+       "valor": 6,
+       "etiqueta": "Mucho mejor que de costumbre"
+      }
+     ]
+    },
+    {
+     "id": "comparado",
+     "puntua": false,
+     "texto": "Comparado con otras personas, ¿cómo se siente usted habitualmente? En comparación con otras personas mi nivel de actividad, energía y estado de ánimo…",
+     "opciones": [
+      {
+       "valor": 0,
+       "etiqueta": "Es siempre bastante estable y equilibrado"
+      },
+      {
+       "valor": 1,
+       "etiqueta": "Es generalmente superior"
+      },
+      {
+       "valor": 2,
+       "etiqueta": "Es generalmente inferior"
+      },
+      {
+       "valor": 3,
+       "etiqueta": "Repetidamente muestra altibajos"
+      }
+     ]
+    },
+    {
+     "id": "filtro",
+     "puntua": false,
+     "texto": "Las frases anteriores, que caracterizan un período de estado de ánimo elevado, ¿describen cómo es usted…",
+     "opciones": [
+      {
+       "valor": 0,
+       "etiqueta": "Algunas veces"
+      },
+      {
+       "valor": 1,
+       "etiqueta": "La mayor parte del tiempo"
+      },
+      {
+       "valor": 2,
+       "etiqueta": "Nunca he experimentado un estado de ánimo elevado de este tipo"
+      }
+     ]
+    },
+    {
+     "id": "consecuencias",
+     "puntua": false,
+     "texto": "Consecuencias de sus periodos de euforia en varios aspectos de su vida (vida familiar, vida social, trabajo, ocio).",
+     "opciones": [
+      {
+       "valor": 0,
+       "etiqueta": "Positivas y negativas"
+      },
+      {
+       "valor": 1,
+       "etiqueta": "Positivas"
+      },
+      {
+       "valor": 2,
+       "etiqueta": "Negativas"
+      },
+      {
+       "valor": 3,
+       "etiqueta": "Sin consecuencias"
+      }
+     ]
+    },
+    {
+     "id": "reacciones",
+     "puntua": false,
+     "texto": "¿Cómo fueron las reacciones o comentarios de las personas cercanas a usted sobre sus periodos de estado de ánimo elevado?",
+     "opciones": [
+      {
+       "valor": 0,
+       "etiqueta": "Positivas (animando o apoyando)"
+      },
+      {
+       "valor": 1,
+       "etiqueta": "Neutras"
+      },
+      {
+       "valor": 2,
+       "etiqueta": "Negativas (preocupación, molestia, irritación, crítica)"
+      },
+      {
+       "valor": 3,
+       "etiqueta": "Positivas y negativas"
+      },
+      {
+       "valor": 4,
+       "etiqueta": "Ninguna reacción"
+      }
+     ]
+    },
+    {
+     "id": "duracion",
+     "puntua": false,
+     "texto": "La duración de sus periodos de estado de ánimo elevado, por norma general, es de...",
+     "opciones": [
+      {
+       "valor": 0,
+       "etiqueta": "1 día"
+      },
+      {
+       "valor": 1,
+       "etiqueta": "2-3 días"
+      },
+      {
+       "valor": 2,
+       "etiqueta": "4-7 días"
+      },
+      {
+       "valor": 3,
+       "etiqueta": "Más de una semana"
+      },
+      {
+       "valor": 4,
+       "etiqueta": "Más de un mes"
+      },
+      {
+       "valor": 5,
+       "etiqueta": "No sabría valorarlo / no lo sé"
+      }
+     ]
+    },
+    {
+     "id": "ultimo_ano",
+     "puntua": false,
+     "texto": "¿En los últimos 12 meses ha experimentado un periodo de estado de ánimo elevado?",
+     "opciones": [
+      {
+       "valor": 0,
+       "etiqueta": "No"
+      },
+      {
+       "valor": 1,
+       "etiqueta": "Sí"
+      }
+     ]
+    }
+   ],
+   "pie": "HCL-32 © Universidad de Zúrich (J. Angst), versión española 1.1 (08-03-2006). Nota del motor: las preguntas 1–2 (estado de hoy, temperamento habitual) y el bloque final (filtro, consecuencias, reacciones, duración, último año) son contexto y no puntúan; se muestran como preguntas adicionales. No hay lógica de salto automático: si la persona nunca ha tenido un período así, lo indica en el filtro y puede dejar el resto en «No»."
+  },
+  {
+   "id": "pcl-5",
+   "version": "es-ncptsd-20230829",
+   "nombre": "PCL-5",
+   "fuente": {
+    "cita": "PCL-5 Standard (Spanish), National Center for PTSD, 29-08-2023.",
+    "url": "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp",
+    "licencia": "dominio público; traducción no validada en investigación",
+    "uso_comercial": true
+   },
+   "marco_temporal": "Último mes · opcional",
+   "titulo": "PCL-5: lista de verificación del TEPT",
+   "instrucciones": "A continuación hay una lista de problemas que a veces tienen las personas en respuesta a una experiencia muy estresante. Teniendo en mente su peor evento, indique cuánto le ha molestado cada problema durante el último mes. Es opcional y puedes parar cuando quieras; no hace falta contar qué pasó.",
+   "encabezado_items": "Durante el último mes, ¿cuánta molestia ha sentido por...",
+   "escala": {
+    "min": 0,
+    "max": 4
+   },
+   "opciones": [
+    {
+     "valor": 0,
+     "etiqueta": "Nada en absoluto"
+    },
+    {
+     "valor": 1,
+     "etiqueta": "Un poco"
+    },
+    {
+     "valor": 2,
+     "etiqueta": "Moderadamente"
+    },
+    {
+     "valor": 3,
+     "etiqueta": "Bastante"
+    },
+    {
+     "valor": 4,
+     "etiqueta": "Extremadamente"
+    }
+   ],
+   "items": [
+    {
+     "n": 1,
+     "texto": "Recuerdos repetidos, perturbadores e indeseados sobre la experiencia estresante",
+     "nota": "B. Recuerdos intrusivos."
+    },
+    {
+     "n": 2,
+     "texto": "Sueños repetidos y perturbadores sobre la experiencia estresante",
+     "nota": "B. Pesadillas."
+    },
+    {
+     "n": 3,
+     "texto": "Sentir o actuar repentinamente como si la experiencia estresante estuviera sucediendo nuevamente",
+     "nota": "B. Flashbacks: revivir, no solo recordar."
+    },
+    {
+     "n": 4,
+     "texto": "Sentirse muy angustiado/a cuando algo le hizo recordar la experiencia estresante",
+     "nota": "B. Malestar emocional ante recordatorios."
+    },
+    {
+     "n": 5,
+     "texto": "Tener reacciones físicas intensas cuando algo le hizo recordar la experiencia estresante (p. ej., palpitaciones, dificultad para respirar, sudoración)",
+     "nota": "B. Reacción física ante recordatorios."
+    },
+    {
+     "n": 6,
+     "texto": "Evitar recuerdos, pensamientos o sentimientos relacionados con la experiencia estresante",
+     "nota": "C. Evitación por dentro."
+    },
+    {
+     "n": 7,
+     "texto": "Evitar recordatorios externos de la experiencia estresante (personas, lugares, conversaciones, actividades, objetos o situaciones)",
+     "nota": "C. Evitación por fuera."
+    },
+    {
+     "n": 8,
+     "texto": "Dificultad para recordar partes importantes de la experiencia estresante",
+     "nota": "D. Lagunas en partes clave."
+    },
+    {
+     "n": 9,
+     "texto": "Tener creencias negativas muy fuertes acerca de sí mismo/a, otras personas o el mundo",
+     "nota": "D. Creencias negativas sobre uno, los demás o el mundo."
+    },
+    {
+     "n": 10,
+     "texto": "Culparse a sí mismo/a o a otros por la experiencia estresante, o por lo que sucedió después de ésta",
+     "nota": "D. Culpa distorsionada."
+    },
+    {
+     "n": 11,
+     "texto": "Tener sentimientos negativos intensos, como miedo, terror, ira, culpa o vergüenza",
+     "nota": "D. Emociones negativas que no se van."
+    },
+    {
+     "n": 12,
+     "texto": "Pérdida de interés en actividades que antes disfrutaba",
+     "nota": "D. Pérdida de interés."
+    },
+    {
+     "n": 13,
+     "texto": "Sentirse distante o desconectado/a de otras personas",
+     "nota": "D. Desapego."
+    },
+    {
+     "n": 14,
+     "texto": "Dificultad para sentir emociones positivas (p. ej., no poder sentir felicidad o amor por las personas cercanas)",
+     "nota": "D. Emociones positivas apagadas."
+    },
+    {
+     "n": 15,
+     "texto": "Comportamiento irritable, explosiones de rabia o actuar agresivamente",
+     "nota": "E. Irritabilidad y agresividad."
+    },
+    {
+     "n": 16,
+     "texto": "Tomar demasiados riesgos o hacer cosas que podrían causarle daño",
+     "revision": true,
+     "nota": "E. Conducta temeraria. Marcado para revisión del profesional (no activa el protocolo 024/112)."
+    },
+    {
+     "n": 17,
+     "texto": "Estar «súper alerta», o vigilante, o en guardia",
+     "nota": "E. Hipervigilancia."
+    },
+    {
+     "n": 18,
+     "texto": "Sentirse muy nervioso/a o sobresaltarse fácilmente",
+     "nota": "E. Sobresalto exagerado."
+    },
+    {
+     "n": 19,
+     "texto": "Tener dificultad para concentrarse",
+     "ayuda_app": "Si tiene otra causa además de la experiencia, indícalo.",
+     "nota": "E. Concentración."
+    },
+    {
+     "n": 20,
+     "texto": "Tener dificultad para dormirse o mantenerse dormido/a",
+     "ayuda_app": "Si tiene otra causa además de la experiencia, indícalo.",
+     "nota": "E. Sueño."
+    }
+   ],
+   "subescalas": [
+    {
+     "id": "B",
+     "nombre": "B · Reexperimentación",
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "C",
+     "nombre": "C · Evitación",
+     "items": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "D",
+     "nombre": "D · Cogniciones y ánimo",
+     "items": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "E",
+     "nombre": "E · Activación",
+     "items": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "total",
+     "nombre": "Total",
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    }
+   ],
+   "puntuacion": {
+    "metodo": "suma",
+    "faltantes": {
+     "max_por_subescala": 2,
+     "prorrateo": true,
+     "redondeo": "entero",
+     "fuente": "[HIPÓTESIS] Práctica habitual en medidas del National Center for PTSD: hasta 2 ítems sin responder (de 20) se prorratea; con más, no se calcula el total."
+    },
+    "pomp": false
+   },
+   "derivadas": [],
+   "rangos": [
+    {
+     "subescala": "total",
+     "min": 0,
+     "max": 30,
+     "etiqueta": "Por debajo del corte"
+    },
+    {
+     "subescala": "total",
+     "min": 31,
+     "max": 80,
+     "etiqueta": "Por encima del corte"
+    }
+   ],
+   "rangos_fuente": "Corte habitual ≥ 31–33 en muestras VA/militares (Bovin et al., 2016, validación PCL-5); se usa 31 como referencia orientativa.",
+   "cortes": [
+    {
+     "id": "probable_tept",
+     "subescala": "total",
+     "mayor_o_igual": 31,
+     "fuente": "Bovin et al. (2016): ≥ 31–33 sugiere TEPT probable; confirmar con entrevista clínica (CAPS-5 u otra)."
+    }
+   ],
+   "riesgo": {
+    "items": [],
+    "umbral_mayor_que": 0
+   },
+   "preguntas_extra": [],
+   "pie": "PCL-5 Standard (Spanish), National Center for PTSD, 29-08-2023. Dominio público. Traducción no validada en investigación; erratas del original se dejan tal cual."
   }
  ],
  "pantallas_app": {
@@ -800,7 +2065,10 @@ var Nucleo = (function () {
         var rg = (t.rangos || []).filter(function (x) { return x.subescala === s.id && r.puntuacion >= x.min && r.puntuacion <= x.max; })[0];
         r.rango = rg ? rg.etiqueta : null;
         r.cortes = (t.cortes || []).filter(function (c) { return c.subescala === s.id; }).map(function (c) {
-          return { id: c.id, valor: c.mayor_o_igual, supera: r.puntuacion >= c.mayor_o_igual, fuente: c.fuente };
+          if (!c.umbral_por_item) return { id: c.id, valor: c.mayor_o_igual, supera: r.puntuacion >= c.mayor_o_igual, fuente: c.fuente };
+          // Cribado por conteo (ASRS Parte A): cuántos ítems llegan a su propio umbral
+          var n = s.items.filter(function (k) { var v = resp[k - 1]; return v !== null && v !== undefined && v >= c.umbral_por_item[k]; }).length;
+          return { id: c.id, valor: c.mayor_o_igual, conteo: n, de: s.items.length, supera: n >= c.mayor_o_igual, fuente: c.fuente };
         });
       }
       out.subescalas[s.id] = r;
@@ -1809,6 +3077,43 @@ var Hoja = (function () {
   }
   function resaltar(html) { return html.replace(CLAVES_CONTEXTO, "<mark>$1</mark>"); }
 
+  // Resto de la batería (CORE-10, ASRS, 7 Up 7 Down, HCL-32, PCL-5): solo los que tienen alguna respuesta
+  var BASE = ["mini-ipip", "phq-9", "gad-7"];
+  function otrosTests(datos, inf, est) {
+    var CONV = est && est.convocatoria && est.convocatoria.tests;
+    return datos.tests.filter(function (t) {
+      return BASE.indexOf(t.id) < 0 && (!CONV || CONV.indexOf(t.id) >= 0) && (inf.items[t.id] || []).some(function (it) { return it.respuesta !== null; });
+    });
+  }
+  function textoCorte(c) {
+    return c.conteo !== undefined ? "cribado: " + c.conteo + " de " + c.de + " marcas (positivo con " + c.valor + " o más): " + (c.supera ? "positivo" : "negativo")
+      : "corte ≥ " + c.valor + ": " + (c.supera ? "por encima" : "por debajo");
+  }
+  function resumenOtro(inf, id) {
+    var sub = inf.tests[id].puntuacion.subescalas;
+    return Object.keys(sub).map(function (k) {
+      var s = sub[k];
+      return s.nombre + " " + (s.calculable ? s.puntuacion + "/" + s.max + (s.rango ? " · " + s.rango : "") : "no calculable") +
+        (s.cortes && s.cortes.length ? " · " + s.cortes.map(textoCorte).join(" · ") : "");
+    }).join(" | ");
+  }
+  function respOtro(tdef, it) {
+    if (it.respuesta === null) return '<span class="chip sm ol">sin responder</span>';
+    var c = rampaChip((it.respuesta - tdef.escala.min) / (tdef.escala.max - tdef.escala.min));
+    var marca = tdef.umbral_marcado && it.respuesta >= tdef.umbral_marcado[it.n] ? ' <span class="chip sm ol">marcado</span>' : "";
+    return '<span class="chip sm" style="background:' + c + ";color:" + tintaDe(c) + '">' + E(it.etiqueta) + "</span>" + marca;
+  }
+  function bloqueOtro(tdef, inf, modo) {
+    var filas = (inf.items[tdef.id] || []).map(function (it) {
+      return "<tr><td>" + it.n + "</td><td>" + E(it.texto) + "</td><td>" + respOtro(tdef, it) + "</td><td>" + comentario(it.comentario) + "</td></tr>";
+    }).join("");
+    var cortes = [], sub = inf.tests[tdef.id].puntuacion.subescalas;
+    Object.keys(sub).forEach(function (k) { (sub[k].cortes || []).forEach(function (c) { cortes.push(c); }); });
+    var notas = cortes.map(function (c) { return '<p class="mu">' + E(textoCorte(c)) + ". " + E(c.fuente) + "</p>"; }).join("");
+    return bloque(null, E(tdef.nombre) + ' <span class="chip sm ol">' + E(tdef.marco_temporal) + "</span>", E(resumenOtro(inf, tdef.id)),
+      notas + '<table class="t"><tr><th style="width:26px">#</th><th>Pregunta</th><th style="width:22%">Respuesta</th><th style="width:30%">Comentario</th></tr>' + filas + "</table>", false, modo, "sub");
+  }
+
   // Todos los datos: una sola tabla con todas las preguntas, agrupadas por test, y persianas con el resto de lo recogido
   var ETQ_CTX = { sueno: "Horas dormidas", lugar: "Dónde respondió", acompanado: "Compañía", tomado: "Tomado hoy", influye: "¿Cree que influye en sus respuestas?", animo: "Cómo se encuentra (0–10)", removido: "¿Le ha removido algo?", mal_planteada: "Alguna pregunta mal planteada", comentario: "Comentario final" };
   var DIFIC = ["Nada difícil", "Algo difícil", "Muy difícil", "Extremadamente difícil"];
@@ -1831,6 +3136,13 @@ var Hoja = (function () {
       });
       var ex = est && est.extras && est.extras[t];
       if (t === "phq-9" && ex && !vacio(ex.dificultad)) h += '<tr><td>10</td><td>Dificultad que le causan estos problemas</td><td colspan="3">' + E(DIFIC[ex.dificultad] || ex.dificultad) + "</td></tr>";
+    });
+    otrosTests(datos, inf, est).forEach(function (tdef) {
+      h += '<tr class="gh"><td colspan="5">' + E(tdef.nombre) + ' <span class="mu">' + E(tdef.marco_temporal) + " · " + E(resumenOtro(inf, tdef.id)) + "</span></td></tr>";
+      (inf.items[tdef.id] || []).forEach(function (it) {
+        var tiempo = !vacio(it.tiempo_activo_s) ? n0(it.tiempo_activo_s) + " s" : "—";
+        h += "<tr><td>" + it.n + "</td><td>" + E(it.texto) + "</td><td>" + respOtro(tdef, it) + '</td><td class="mu">' + tiempo + "</td><td>" + comentario(it.comentario) + "</td></tr>";
+      });
     });
     h += "</table>";
 
@@ -2270,12 +3582,12 @@ var Hoja = (function () {
     var ordenT = (Lr && Lr.orden_tests && Lr.orden_tests.length ? Lr.orden_tests.slice() : Object.keys(porTest).sort(function (a, b) { return porTest[b].rel - porTest[a].rel; })).filter(function (id) { return porTest[id]; });
     Object.keys(porTest).forEach(function (id) { if (ordenT.indexOf(id) < 0) ordenT.push(id); });
     var alcance = Lr && Lr.alcance_malestar ? '<div class="interp" style="margin-top:0"><b>Del día a día o de fondo</b> ' + auto() + "<p>" + E(Lr.alcance_malestar) + "</p></div>" : "";
-    o.push(bloque("capas", "Resultado por cuestionario", ordenT.map(function (id) { return id === "mini-ipip" ? "Mini-IPIP (rasgo)" : id === "phq-9" ? "PHQ-9 " + P.puntuacion + "/" + P.max : "GAD-7 " + G.puntuacion + "/" + G.max; }).join(" · ") + " · por relevancia", alcance + ordenT.map(function (id) { return porTest[id].html; }).join(""), false, modo));
+    o.push(bloque("capas", "Resultado por cuestionario", ordenT.map(function (id) { return id === "mini-ipip" ? "Mini-IPIP (rasgo)" : id === "phq-9" ? "PHQ-9 " + P.puntuacion + "/" + P.max : "GAD-7 " + G.puntuacion + "/" + G.max; }).join(" · ") + " · por relevancia", alcance + ordenT.map(function (id) { return porTest[id].html; }).join("") + otrosTests(datos, inf, est).map(function (t) { return bloqueOtro(t, inf, modo); }).join(""), false, modo));
 
     // Todos los datos: todo lo recogido, en una tabla y persianas con referencias (incluye el formato ordinario)
     var nCom = 0, nLec = 0;
     ["mini-ipip", "phq-9", "gad-7"].forEach(function (t) { (inf.items[t] || []).forEach(function (it) { if (it.comentario) nCom++; if (lec(t, it.n)) nLec++; }); });
-    o.push(bloque("tabla", "Todos los datos", TOTAL_ITEMS_H(inf) + " preguntas · " + nCom + " comentarios · " + nLec + " lecturas · ficha previa y final · ritmo · formato ordinario · referencias", todosLosDatos(datos, inf, est, modo), false, modo));
+    o.push(bloque("tabla", "Todos los datos", (TOTAL_ITEMS_H(inf) + otrosTests(datos, inf, est).reduce(function (a, t) { return a + t.items.length; }, 0)) + " preguntas · " + nCom + " comentarios · " + nLec + " lecturas · ficha previa y final · ritmo · formato ordinario · referencias", todosLosDatos(datos, inf, est, modo), false, modo));
 
     // Última palabra
     o.push(bloque("pluma", "Última palabra: el profesional", (est && est.nota_profesional) ? "valoración escrita" : "pendiente de valorar", notaProfesional(est, modo), true, modo, "prof"));
@@ -2292,10 +3604,10 @@ var Hoja = (function () {
   }
   function soloTests(datos, inf, est) {
     var CONV = est && est.convocatoria && est.convocatoria.tests;
-    return ["mini-ipip", "phq-9", "gad-7"].filter(function (id) { return !CONV || CONV.indexOf(id) >= 0; }).map(function (id) {
+    return BASE.filter(function (id) { return !CONV || CONV.indexOf(id) >= 0; }).concat(otrosTests(datos, inf, est).map(function (t) { return t.id; })).map(function (id) {
       var t = inf.tests[id], tdef = tdefDe(datos, id), sub = t.puntuacion.subescalas;
       var filas = (inf.items[id] || []).map(function (it) { return '<tr><td class="num">' + it.n + "</td><td>" + E(it.texto) + (it.inverso ? ' <span class="mu">(inv.)</span>' : "") + '</td><td class="num">' + (it.respuesta === null ? "—" : it.respuesta) + '</td><td>' + (it.respuesta === null ? "sin responder" : E(it.etiqueta)) + "</td>" + (id === "mini-ipip" ? '<td class="num">' + (it.respuesta === null ? "—" : it.puntuado) + "</td>" : "") + "</tr>"; }).join("");
-      var pie = Object.keys(sub).map(function (k) { var s = sub[k]; return "<b>" + E(s.nombre) + ":</b> " + (s.calculable ? s.puntuacion + " (" + s.min + "–" + s.max + ")" + (s.rango ? " · " + E(s.rango) : "") + (s.cortes && s.cortes.length ? " · corte ≥ " + s.cortes[0].valor + ": " + (s.cortes[0].supera ? "por encima" : "por debajo") : "") : "no calculable"); }).join(" &nbsp;·&nbsp; ");
+      var pie = Object.keys(sub).map(function (k) { var s = sub[k]; return "<b>" + E(s.nombre) + ":</b> " + (s.calculable ? s.puntuacion + " (" + s.min + "–" + s.max + ")" + (s.rango ? " · " + E(s.rango) : "") + (s.cortes && s.cortes.length ? " · " + E(textoCorte(s.cortes[0])) : "") : "no calculable"); }).join(" &nbsp;·&nbsp; ");
       return '<div class="ord"><div class="ord-h">' + E(tdef.titulo || NOMBRE_TEST[id]) + ' <span class="mu">' + E(t.marco) + '</span></div><table class="t"><tr><th>#</th><th>Ítem</th><th>Valor</th><th>Respuesta</th>' + (id === "mini-ipip" ? "<th>Puntúa</th>" : "") + "</tr>" + filas + '</table><p class="ord-p">' + pie + '</p><p class="mu">' + E(fuenteTest(datos, id)) + "</p></div>";
     }).join("");
   }
@@ -2387,7 +3699,7 @@ var Hoja = (function () {
   function nuevoEstado() {
     var r = {}; DATOS.tests.forEach(function (t) { r[t.id] = t.items.map(function () { return null; }); });
     return { version: VERSION, id: "R" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), creado: new Date().toISOString(),
-      participante: (ENLACE && ENLACE.seudonimo) || "", contexto_pre: {}, contexto_post: {}, respuestas: r, comentarios: {}, marcas: {}, revision: {}, extras: {},
+      participante: (ENLACE && ENLACE.nombre) || "", contexto_pre: {}, contexto_post: {}, respuestas: r, comentarios: {}, marcas: {}, revision: {}, extras: {},
       eventos: [], paso: 0, volver_a: null, pausado: null, riesgo: false, terminado: false, envios: [],
       convocatoria: ENLACE ? { tests: SOLO, tipo: ENLACE.tipo } : null };
   }
@@ -2599,7 +3911,7 @@ var Hoja = (function () {
       "<li>Al terminar no verás tus resultados. Si los quieres, pídeselos a la persona responsable: son datos tuyos.</li></ul>"));
     s.push(seccionInfo("Tus datos",
       "<ul><li><b>Mientras respondes:</b> solo en este equipo. Puedes corregir lo que quieras.</li>" +
-      "<li><b>Qué se envía y cuándo:</b> al final y solo si lo autorizas. Respuestas, comentarios con sus versiones, tiempos y fichas. <b>Sin tu nombre:</b> un código.</li>" +
+      "<li><b>Qué se envía y cuándo:</b> al final y solo si lo autorizas. Respuestas, comentarios con sus versiones, tiempos y fichas. " + (ENLACE && ENLACE.nombre ? "<b>Va con tu nombre,</b> que ve la persona que te envió el enlace; a la IA le llega sin él." : "<b>Sin tu nombre:</b> un código.") + "</li>" +
       "<li><b>Nombres que escribas:</b> se cambian por [persona] o [lugar] antes de que lo lea la IA.</li>" +
       "<li><b>Dónde:</b> al enviarlos, se guardan en un <b>servidor de la Unión Europea</b> (Supabase, en Irlanda), con conexión cifrada y acceso solo para la persona responsable, y desde ahí pasan a su equipo. Mientras no los envías, en el móvil quedan cifrados. La IA los procesa en servidores de Anthropic (EE. UU.).</li>" +
       "<li><b>Cuánto tiempo:</b> " + esc(HOJA_INFO.plazo) + ".</li>" +
@@ -2622,7 +3934,7 @@ var Hoja = (function () {
     var c = est.contexto_pre;
     return cab("Antes de empezar", "contexto [APP], todo opcional") + "<main><h2>Contexto de hoy</h2>" +
       '<p class="mut">No forma parte de ningún cuestionario. Sirve para entender las respuestas.</p>' +
-      campo("participante", "Código de participante (seudónimo, sin tu nombre)", '<input id="f-participante" value="' + esc(est.participante) + '" placeholder="p. ej. V01"' + (MODO_PART ? " required" : "") + ">") +
+      (ENLACE && ENLACE.nombre ? "" : campo("participante", "Código de participante (seudónimo, sin tu nombre)", '<input id="f-participante" value="' + esc(est.participante) + '" placeholder="p. ej. V01"' + (MODO_PART ? " required" : "") + ">")) +
       campo("animo", "¿Cómo te encuentras ahora mismo?", escala010("pre.animo", c.animo)) +
       campo("sueno", "Horas dormidas anoche", '<input id="f-sueno" inputmode="decimal" value="' + esc(c.sueno) + '">') +
       campo("lugar", "¿Dónde estás?", '<select id="f-lugar">' + ["", "Casa", "Trabajo", "Transporte", "Fuera, otro sitio"].map(function (o) { return "<option" + (c.lugar === o ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select>") +
@@ -3086,7 +4398,7 @@ var Hoja = (function () {
       }
       log("autorizacion_envio", { casillas: autz }); enviarRespuestas();
     }
-    else if (a === "guardar_pre" && MODO_PART && !(leerCampo("participante") || "")) {
+    else if (a === "guardar_pre" && MODO_PART && !(ENLACE && ENLACE.nombre) && !(leerCampo("participante") || "")) {
       var fpart = document.getElementById("f-participante"); fpart.setCustomValidity("Escribe un código (no tu nombre), por ejemplo V01."); fpart.reportValidity(); fpart.focus();
       fpart.addEventListener("input", function () { fpart.setCustomValidity(""); }, { once: true });
     }
@@ -3227,6 +4539,8 @@ var Hoja = (function () {
   function abrirEstado(e) {
     est = e;
     if (est && est.version) {
+      if (ENLACE && ENLACE.nombre) est.participante = ENLACE.nombre; // el enlace ya dice de quién es
+      DATOS.tests.forEach(function (t) { if (!est.respuestas[t.id]) est.respuestas[t.id] = t.items.map(function () { return null; }); });
       log("reapertura", { dispositivo: dispositivo() });
       if (est.terminado) { vista = null; est.paso = PASOS.indexOf("resultados"); log("pantalla", { paso: "resultados" }); }
       else if (est.riesgo) { est.pausado = { motivo: "riesgo", t: Date.now() }; vista = "pausado"; log("pantalla", { paso: "vista:pausado", motivo: "riesgo_al_reabrir" }); }
