@@ -589,7 +589,8 @@
     ".hoja .blk>summary:hover{background:#36363a}",
     ".hoja .interp,.hoja .sig,.hoja .expl,.hoja .ord-p,.hoja .t tr.gh td,.hoja .caja.relato,.hoja .card>.ct,.hoja mark,.hoja .nota,.hoja .retrato,.hoja .bi,.hoja .bar,.hoja .chip.ol,.hoja .x{background:#36363a;color:#f5edd6;border-color:#55555c}",
     ".hoja .caja.fort{background:#2f3a26;border-color:#46562f}.hoja .lec.v,.hoja .anad{background:#27412c;color:#e4f3dd}.hoja .lec.r,.hoja .borr{background:#4a2b30;color:#ffdede}",
-    ".hoja .ct2,.hoja .sec-t,.hoja details.ex>summary,.hoja .farm-d,.hoja .glos dt,.hoja .ref b,.hoja .auto,.hoja .t tr.gh td,.hoja.pop h3,.hoja .card>.ct{color:#c4b6ff}"
+    ".hoja .ct2,.hoja .sec-t,.hoja details.ex>summary,.hoja .farm-d,.hoja .glos dt,.hoja .ref b,.hoja .auto,.hoja .t tr.gh td,.hoja.pop h3,.hoja .card>.ct{color:#c4b6ff}",
+    ".hoja .caja.retrato,.hoja .caja.retrato b,.hoja .caja.retrato .ind-an,.hoja .caja.retrato .ind-an b{color:#26223a}.hoja .caja.retrato .mu{color:#5d5870}"
   ].join("");
   function montarFicha() {
     var fr = document.getElementById("hoja"); if (!fr || !F.reg) return;
