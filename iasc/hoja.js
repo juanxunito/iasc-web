@@ -339,6 +339,43 @@ var Hoja = (function () {
   }
   function resaltar(html) { return html.replace(CLAVES_CONTEXTO, "<mark>$1</mark>"); }
 
+  // Resto de la batería (CORE-10, ASRS, 7 Up 7 Down, HCL-32, PCL-5): solo los que tienen alguna respuesta
+  var BASE = ["mini-ipip", "phq-9", "gad-7"];
+  function otrosTests(datos, inf, est) {
+    var CONV = est && est.convocatoria && est.convocatoria.tests;
+    return datos.tests.filter(function (t) {
+      return BASE.indexOf(t.id) < 0 && (!CONV || CONV.indexOf(t.id) >= 0) && (inf.items[t.id] || []).some(function (it) { return it.respuesta !== null; });
+    });
+  }
+  function textoCorte(c) {
+    return c.conteo !== undefined ? "cribado: " + c.conteo + " de " + c.de + " marcas (positivo con " + c.valor + " o más): " + (c.supera ? "positivo" : "negativo")
+      : "corte ≥ " + c.valor + ": " + (c.supera ? "por encima" : "por debajo");
+  }
+  function resumenOtro(inf, id) {
+    var sub = inf.tests[id].puntuacion.subescalas;
+    return Object.keys(sub).map(function (k) {
+      var s = sub[k];
+      return s.nombre + " " + (s.calculable ? s.puntuacion + "/" + s.max + (s.rango ? " · " + s.rango : "") : "no calculable") +
+        (s.cortes && s.cortes.length ? " · " + s.cortes.map(textoCorte).join(" · ") : "");
+    }).join(" | ");
+  }
+  function respOtro(tdef, it) {
+    if (it.respuesta === null) return '<span class="chip sm ol">sin responder</span>';
+    var c = rampaChip((it.respuesta - tdef.escala.min) / (tdef.escala.max - tdef.escala.min));
+    var marca = tdef.umbral_marcado && it.respuesta >= tdef.umbral_marcado[it.n] ? ' <span class="chip sm ol">marcado</span>' : "";
+    return '<span class="chip sm" style="background:' + c + ";color:" + tintaDe(c) + '">' + E(it.etiqueta) + "</span>" + marca;
+  }
+  function bloqueOtro(tdef, inf, modo) {
+    var filas = (inf.items[tdef.id] || []).map(function (it) {
+      return "<tr><td>" + it.n + "</td><td>" + E(it.texto) + "</td><td>" + respOtro(tdef, it) + "</td><td>" + comentario(it.comentario) + "</td></tr>";
+    }).join("");
+    var cortes = [], sub = inf.tests[tdef.id].puntuacion.subescalas;
+    Object.keys(sub).forEach(function (k) { (sub[k].cortes || []).forEach(function (c) { cortes.push(c); }); });
+    var notas = cortes.map(function (c) { return '<p class="mu">' + E(textoCorte(c)) + ". " + E(c.fuente) + "</p>"; }).join("");
+    return bloque(null, E(tdef.nombre) + ' <span class="chip sm ol">' + E(tdef.marco_temporal) + "</span>", E(resumenOtro(inf, tdef.id)),
+      notas + '<table class="t"><tr><th style="width:26px">#</th><th>Pregunta</th><th style="width:22%">Respuesta</th><th style="width:30%">Comentario</th></tr>' + filas + "</table>", false, modo, "sub");
+  }
+
   // Todos los datos: una sola tabla con todas las preguntas, agrupadas por test, y persianas con el resto de lo recogido
   var ETQ_CTX = { sueno: "Horas dormidas", lugar: "Dónde respondió", acompanado: "Compañía", tomado: "Tomado hoy", influye: "¿Cree que influye en sus respuestas?", animo: "Cómo se encuentra (0–10)", removido: "¿Le ha removido algo?", mal_planteada: "Alguna pregunta mal planteada", comentario: "Comentario final" };
   var DIFIC = ["Nada difícil", "Algo difícil", "Muy difícil", "Extremadamente difícil"];
@@ -361,6 +398,13 @@ var Hoja = (function () {
       });
       var ex = est && est.extras && est.extras[t];
       if (t === "phq-9" && ex && !vacio(ex.dificultad)) h += '<tr><td>10</td><td>Dificultad que le causan estos problemas</td><td colspan="3">' + E(DIFIC[ex.dificultad] || ex.dificultad) + "</td></tr>";
+    });
+    otrosTests(datos, inf, est).forEach(function (tdef) {
+      h += '<tr class="gh"><td colspan="5">' + E(tdef.nombre) + ' <span class="mu">' + E(tdef.marco_temporal) + " · " + E(resumenOtro(inf, tdef.id)) + "</span></td></tr>";
+      (inf.items[tdef.id] || []).forEach(function (it) {
+        var tiempo = !vacio(it.tiempo_activo_s) ? n0(it.tiempo_activo_s) + " s" : "—";
+        h += "<tr><td>" + it.n + "</td><td>" + E(it.texto) + "</td><td>" + respOtro(tdef, it) + '</td><td class="mu">' + tiempo + "</td><td>" + comentario(it.comentario) + "</td></tr>";
+      });
     });
     h += "</table>";
 
@@ -800,12 +844,12 @@ var Hoja = (function () {
     var ordenT = (Lr && Lr.orden_tests && Lr.orden_tests.length ? Lr.orden_tests.slice() : Object.keys(porTest).sort(function (a, b) { return porTest[b].rel - porTest[a].rel; })).filter(function (id) { return porTest[id]; });
     Object.keys(porTest).forEach(function (id) { if (ordenT.indexOf(id) < 0) ordenT.push(id); });
     var alcance = Lr && Lr.alcance_malestar ? '<div class="interp" style="margin-top:0"><b>Del día a día o de fondo</b> ' + auto() + "<p>" + E(Lr.alcance_malestar) + "</p></div>" : "";
-    o.push(bloque("capas", "Resultado por cuestionario", ordenT.map(function (id) { return id === "mini-ipip" ? "Mini-IPIP (rasgo)" : id === "phq-9" ? "PHQ-9 " + P.puntuacion + "/" + P.max : "GAD-7 " + G.puntuacion + "/" + G.max; }).join(" · ") + " · por relevancia", alcance + ordenT.map(function (id) { return porTest[id].html; }).join(""), false, modo));
+    o.push(bloque("capas", "Resultado por cuestionario", ordenT.map(function (id) { return id === "mini-ipip" ? "Mini-IPIP (rasgo)" : id === "phq-9" ? "PHQ-9 " + P.puntuacion + "/" + P.max : "GAD-7 " + G.puntuacion + "/" + G.max; }).join(" · ") + " · por relevancia", alcance + ordenT.map(function (id) { return porTest[id].html; }).join("") + otrosTests(datos, inf, est).map(function (t) { return bloqueOtro(t, inf, modo); }).join(""), false, modo));
 
     // Todos los datos: todo lo recogido, en una tabla y persianas con referencias (incluye el formato ordinario)
     var nCom = 0, nLec = 0;
     ["mini-ipip", "phq-9", "gad-7"].forEach(function (t) { (inf.items[t] || []).forEach(function (it) { if (it.comentario) nCom++; if (lec(t, it.n)) nLec++; }); });
-    o.push(bloque("tabla", "Todos los datos", TOTAL_ITEMS_H(inf) + " preguntas · " + nCom + " comentarios · " + nLec + " lecturas · ficha previa y final · ritmo · formato ordinario · referencias", todosLosDatos(datos, inf, est, modo), false, modo));
+    o.push(bloque("tabla", "Todos los datos", (TOTAL_ITEMS_H(inf) + otrosTests(datos, inf, est).reduce(function (a, t) { return a + t.items.length; }, 0)) + " preguntas · " + nCom + " comentarios · " + nLec + " lecturas · ficha previa y final · ritmo · formato ordinario · referencias", todosLosDatos(datos, inf, est, modo), false, modo));
 
     // Última palabra
     o.push(bloque("pluma", "Última palabra: el profesional", (est && est.nota_profesional) ? "valoración escrita" : "pendiente de valorar", notaProfesional(est, modo), true, modo, "prof"));
@@ -822,10 +866,10 @@ var Hoja = (function () {
   }
   function soloTests(datos, inf, est) {
     var CONV = est && est.convocatoria && est.convocatoria.tests;
-    return ["mini-ipip", "phq-9", "gad-7"].filter(function (id) { return !CONV || CONV.indexOf(id) >= 0; }).map(function (id) {
+    return BASE.filter(function (id) { return !CONV || CONV.indexOf(id) >= 0; }).concat(otrosTests(datos, inf, est).map(function (t) { return t.id; })).map(function (id) {
       var t = inf.tests[id], tdef = tdefDe(datos, id), sub = t.puntuacion.subescalas;
       var filas = (inf.items[id] || []).map(function (it) { return '<tr><td class="num">' + it.n + "</td><td>" + E(it.texto) + (it.inverso ? ' <span class="mu">(inv.)</span>' : "") + '</td><td class="num">' + (it.respuesta === null ? "—" : it.respuesta) + '</td><td>' + (it.respuesta === null ? "sin responder" : E(it.etiqueta)) + "</td>" + (id === "mini-ipip" ? '<td class="num">' + (it.respuesta === null ? "—" : it.puntuado) + "</td>" : "") + "</tr>"; }).join("");
-      var pie = Object.keys(sub).map(function (k) { var s = sub[k]; return "<b>" + E(s.nombre) + ":</b> " + (s.calculable ? s.puntuacion + " (" + s.min + "–" + s.max + ")" + (s.rango ? " · " + E(s.rango) : "") + (s.cortes && s.cortes.length ? " · corte ≥ " + s.cortes[0].valor + ": " + (s.cortes[0].supera ? "por encima" : "por debajo") : "") : "no calculable"); }).join(" &nbsp;·&nbsp; ");
+      var pie = Object.keys(sub).map(function (k) { var s = sub[k]; return "<b>" + E(s.nombre) + ":</b> " + (s.calculable ? s.puntuacion + " (" + s.min + "–" + s.max + ")" + (s.rango ? " · " + E(s.rango) : "") + (s.cortes && s.cortes.length ? " · " + E(textoCorte(s.cortes[0])) : "") : "no calculable"); }).join(" &nbsp;·&nbsp; ");
       return '<div class="ord"><div class="ord-h">' + E(tdef.titulo || NOMBRE_TEST[id]) + ' <span class="mu">' + E(t.marco) + '</span></div><table class="t"><tr><th>#</th><th>Ítem</th><th>Valor</th><th>Respuesta</th>' + (id === "mini-ipip" ? "<th>Puntúa</th>" : "") + "</tr>" + filas + '</table><p class="ord-p">' + pie + '</p><p class="mu">' + E(fuenteTest(datos, id)) + "</p></div>";
     }).join("");
   }

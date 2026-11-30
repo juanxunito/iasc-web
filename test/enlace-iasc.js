@@ -1,5 +1,5 @@
 // Test web abierto desde un enlace de IASC: …/test/?t=<token>
-// Lee la convocatoria (qué test, seudónimo, si sigue abierta) y prepara el envío por enlace.
+// Lee la convocatoria (qué test, nombre del paciente, si sigue abierta) y prepara el envío por enlace.
 // La persona no tiene cuenta: solo puede leer su convocatoria y enviar una vez con ese token.
 (function () {
   var m = /[?&]t=([0-9a-fA-F]{32,64})\b/.exec(location.search);
@@ -32,7 +32,7 @@
     if (c.estado === "usada") { aviso("Ya enviaste tus respuestas", "Este enlace ya se usó y tus respuestas llegaron. Gracias."); throw new Error("usada"); }
     if (c.estado === "caducada") { aviso("El enlace ha caducado", "Los enlaces duran unos días por seguridad."); throw new Error("caducada"); }
     if (c.estado === "revocada") { aviso("El enlace se ha anulado", "La persona que te lo envió lo ha anulado."); throw new Error("revocada"); }
-    window.IASC_ENLACE = { tests: c.tests, tipo: c.tipo, seudonimo: c.seudonimo, caduca: c.caduca, clave: token.slice(0, 16) };
+    window.IASC_ENLACE = { tests: c.tests, tipo: c.tipo, nombre: c.nombre, caduca: c.caduca, clave: token.slice(0, 16) };
     window.IASC_DESTINO = {
       nombre: "enlace",
       enviar: function (p) {
