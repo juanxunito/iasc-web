@@ -76,6 +76,7 @@
   window.IASC_ALMACEN.listo.then(function () {
     S.tema = window.IASC_ALMACEN.getItem("iasc-tema") || "oscuro";
     S.notifTest = window.IASC_ALMACEN.getItem("iasc-notif-test") !== "0";
+    S.lecturaAuto = window.IASC_ALMACEN.getItem("iasc-lectura-auto") !== "0";
     S.tamano = window.IASC_ALMACEN.getItem("iasc-tamano") || "pequeno";
     aplicarTema(); aplicarTamano();
   });
@@ -227,6 +228,8 @@
   // Aviso cuando alguien termina un test: se consulta cada 20 s (y notificación del sistema si se permite).
   function vigilar() {
     pedirPermisoAvisos();
+    atenderLecturas();
+    setInterval(atenderLecturas, 20000);
     setInterval(function () {
       sb.from("envios").select("id,participante,recibido").gt("id", S.ultimoEnvio).then(function (r) {
         if (r.error || !r.data.length) return;
@@ -600,7 +603,7 @@
     return '<p><button class="mini" data-a="vista" data-v="buzon">← Buzón</button>' + (e.paciente ? ' <button class="mini" data-a="paciente" data-id="' + e.paciente + '">Ver paciente</button>' : "") + "</p>" +
       '<div class="ficha-cab"><h2>' + esc(e.participante || "sin nombre") + "</h2><div>Recibido " + fecha(e.recibido) + " · " + e.bytes + " bytes · versión " + (F.versiones.length + 1) + " (v1 = la recibida, inmutable)</div>" +
       '<div class="small">Huella SHA-256 <code>' + esc(e.sha256.slice(0, 16)) + "…</code> " + (F.verificado === null ? "comprobando…" : F.verificado ? '<span class="chip ver">verificada</span>' : '<span class="chip nover">NO coincide</span>') + "</div>" +
-      '<div class="small">' + (F.reg && F.reg.estado && F.reg.estado.lectura ? "Con lectura de evaluación" : "Sin lectura de evaluación todavía") + "</div>" +
+      bloqueLectura() +
       (ult && ult.notas ? '<div class="notas-fijadas"><b>Notas del profesional (v' + ult.version + ", " + fecha(ult.creado) + "):</b>\n" + esc(ult.notas) + "</div>" : "") + "</div>" +
       '<div class="fila" style="margin-bottom:10px"><button data-a="exp-word">Word (.doc)</button><button data-a="exp-html">HTML</button><button data-a="exp-pdf">PDF (imprimir)</button><button data-a="copiar-ficha">Copiar resumen</button><button data-a="exp-json">Registro JSON</button><button data-a="imp-lectura">Importar lectura</button><input type="file" id="lec-archivo" accept=".json,application/json" hidden>' +
       (PUEDE_COMPARTIR ? '<button data-a="exp-compartir">Compartir…</button>' : "") + "</div>" +
@@ -633,6 +636,63 @@
       if (r.error) return toast("No se guardó: " + r.error.message);
       F.versiones.push(r.data); ponerLectura(); toast("Lectura guardada (v" + v + ")"); pintar();
     });
+  }
+
+  // Lectura automática: la pide IASC a la Edge Function «lectura» (la clave de la API solo está en el servidor).
+  var AUTO_DESDE = "2026-11-28"; // los envíos anteriores no se piden solos, para no gastar sin querer
+  var intentadas = {};
+  function pedida(envio) { return (S.pedidas || []).filter(function (p) { return p.envio === envio; })[0]; }
+  function llamarLectura(cuerpo) {
+    return sb.functions.invoke("lectura", { body: cuerpo }).then(function (r) {
+      if (!r.error) return r.data;
+      var ctx = r.error.context;
+      return (ctx && ctx.json ? ctx.json() : Promise.reject()).then(function (j) { return { error: j.error || j.message }; }, function () { return { error: r.error.message }; });
+    });
+  }
+  function recargarPedidas() {
+    return sb.from("lecturas_pedidas").select("*").then(function (r) { S.pedidas = r.error ? null : r.data; }); // null: falta la tabla
+  }
+  function refrescarAbierta(envio) {
+    if (S.vista !== "ficha" || !F.envio || F.envio.id !== envio) return;
+    var notas = document.getElementById("n-notas"), borrador = notas ? notas.value : null;
+    sb.from("fichas_versiones").select("*").eq("envio", envio).order("version").then(function (r) {
+      if (r.error) return;
+      F.versiones = r.data; ponerLectura(); pintar();
+      var n = document.getElementById("n-notas"); if (n && borrador !== null) n.value = borrador; // no pisar lo que se está escribiendo
+    });
+  }
+  function pedirLectura(envio, extra) {
+    var cuerpo = { accion: "pedir", envio: envio };
+    if (extra) { cuerpo.ocultar = extra.ocultar; cuerpo.revisado = true; }
+    return llamarLectura(cuerpo).then(function (d) {
+      if (d.error && extra !== undefined) toast("No se pidió la lectura: " + d.error);
+      return recargarPedidas().then(function () { refrescarAbierta(envio); return d; });
+    });
+  }
+  // Cada 20 s: pide las lecturas de los test nuevos y recoge las que ya estén.
+  function atenderLecturas() {
+    recargarPedidas().then(function () {
+      if (!S.pedidas) return;
+      S.pedidas.filter(function (p) { return p.estado === "pendiente"; }).forEach(function (p) {
+        llamarLectura({ accion: "recoger", envio: p.envio }).then(function (d) {
+          if (d.estado === "hecha") { toast("Lectura de evaluación lista"); avisoSistema("Lectura de evaluación lista"); }
+          if (d.estado && d.estado !== "pendiente") recargarPedidas().then(function () { refrescarAbierta(p.envio); });
+        });
+      });
+      if (!S.lecturaAuto) return;
+      var nuevos = S.envios.filter(function (e) { return e.convocatoria && e.recibido >= AUTO_DESDE && !pedida(e.id) && !intentadas[e.id]; });
+      if (nuevos.length) { intentadas[nuevos[0].id] = true; pedirLectura(nuevos[0].id); } // de una en una
+    });
+  }
+  function bloqueLectura() {
+    var tiene = F.reg && F.reg.estado && F.reg.estado.lectura;
+    if (tiene) return '<div class="small">Con lectura de evaluación</div>';
+    var p = pedida(F.envio.id);
+    if (p && p.estado === "pendiente") return '<div class="small">Lectura de evaluación en camino: suele tardar unos minutos y, como mucho, 24 h.</div>';
+    if (p && p.estado === "revisar") return '<div class="small">Antes de pedir la lectura, quita de esta lista lo que <b>no</b> sea un nombre de persona o de lugar. Lo que quede se oculta a la IA.</div>' +
+      '<div class="fila"><input id="lec-nombres" value="' + esc(p.detalle || "") + '" style="flex:1;min-width:200px"><button class="mini" data-a="lec-revisado">Ocultar y pedir lectura</button></div>';
+    return '<div class="small">' + (p && p.estado === "error" ? "No salió la lectura: " + esc(p.detalle || "") : "Sin lectura de evaluación todavía") +
+      ' <button class="mini" data-a="lec-pedir">Pedir lectura</button></div>';
   }
 
   var HOJA_OSCURA = [
@@ -687,6 +747,8 @@
       '<div class="tarjeta"><h3 style="margin-top:0">Tema</h3>' +
       '<div class="ajustes-fila"><span>Apariencia</span>' + seg("tema", S.tema, [["oscuro", "Oscuro"], ["claro", "Claro"], ["sistema", "Según el sistema"]]) + "</div>" +
       '<div class="ajustes-fila"><span>Tamaño de visualización</span>' + seg("tamano", S.tamano, [["pequeno", "Pequeño"], ["mediano", "Mediano"], ["grande", "Grande"]]) + "</div></div>" +
+      '<div class="tarjeta"><h3 style="margin-top:0">Lectura de evaluación</h3>' +
+      '<div class="ajustes-fila"><span>Pedirla sola al llegar un test (usa la API de pago)</span><input type="checkbox" id="aj-lectura-auto" style="width:auto;min-height:0"' + (S.lecturaAuto ? " checked" : "") + "></div></div>" +
       '<div class="tarjeta"><h3 style="margin-top:0">Notificaciones</h3>' +
       '<div class="ajustes-fila"><span>Avisarme cuando alguien completa o actualiza un test</span><input type="checkbox" id="aj-notif-test" style="width:auto;min-height:0"' + (S.notifTest ? " checked" : "") + "></div>" +
       '<p class="mut small">De momento solo se avisa de tests (buzón). Pendiente: un aviso parecido para citas de la Agenda (recordatorio antes de la hora, o cuando alguien reserva por el enlace público) — primer diseño, aún sin construir.</p></div>';
@@ -782,6 +844,11 @@
     }
     else if (a === "exp-word") { descargar(nombreArchivo(F.envio, "doc"), docFicha("export").html, "application/msword"); }
     else if (a === "exp-html") { descargar(nombreArchivo(F.envio, "html"), docFicha("export").html, "text/html"); }
+    else if (a === "lec-pedir") { b.disabled = true; pedirLectura(F.envio.id, null); }
+    else if (a === "lec-revisado") {
+      b.disabled = true;
+      pedirLectura(F.envio.id, { ocultar: document.getElementById("lec-nombres").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean) });
+    }
     else if (a === "imp-lectura") { document.getElementById("lec-archivo").click(); }
     else if (a === "exp-json") { descargar(nombreArchivo(F.envio, "json"), F.envio.registro, "application/json"); }
     else if (a === "exp-pdf" && NATIVO) {
@@ -807,6 +874,10 @@
     if (ev.target.id === "lec-archivo" && ev.target.files[0]) ev.target.files[0].text().then(importarLectura);
     if (ev.target.id === "st-desde") { S.statDesde = ev.target.value; pintar(); }
     if (ev.target.id === "st-hasta") { S.statHasta = ev.target.value; pintar(); }
+    if (ev.target.id === "aj-lectura-auto") {
+      S.lecturaAuto = ev.target.checked;
+      window.IASC_ALMACEN.listo.then(function () { try { window.IASC_ALMACEN.setItem("iasc-lectura-auto", S.lecturaAuto ? "1" : "0"); } catch (x) {} });
+    }
     if (ev.target.id === "aj-notif-test") {
       S.notifTest = ev.target.checked;
       window.IASC_ALMACEN.listo.then(function () { try { window.IASC_ALMACEN.setItem("iasc-notif-test", S.notifTest ? "1" : "0"); } catch (x) {} });
